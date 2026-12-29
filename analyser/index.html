@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C2MPT Analyser</title>
+  <script type="module" crossorigin>(function(){const o=document.createElement("link").relList;if(o&&o.supports&&o.supports("modulepreload"))return;for(const i of document.querySelectorAll('link[rel="modulepreload"]'))r(i);new MutationObserver(i=>{for(const c of i)if(c.type==="childList")for(const g of c.addedNodes)g.tagName==="LINK"&&g.rel==="modulepreload"&&r(g)}).observe(document,{childList:!0,subtree:!0});function e(i){const c={};return i.integrity&&(c.integrity=i.integrity),i.referrerPolicy&&(c.referrerPolicy=i.referrerPolicy),i.crossOrigin==="use-credentials"?c.credentials="include":i.crossOrigin==="anonymous"?c.credentials="omit":c.credentials="same-origin",c}function r(i){if(i.ep)return;i.ep=!0;const c=e(i);fetch(i.href,c)}})();const M=[{id:"index",name:"標題",book:"書名",chapter:"章節",author:"作者",era:"時代"},{id:"rabbitwaiting",name:"守株待兔",book:"韓非子",chapter:"五蠹",author:"韓非",era:"先秦"}],L={index:[{id:"index_001",classical:["△","△","△"],modern:["▽","▽","▽"],alignments:[[0,0,""],[1,1,""],[2,2,""]],parsing:"文言和白話比想像更一致，分別其實不麼大、那麼多",comment:"文白一貫，自然對應"},{id:"index_002",classical:["不","以","其","道","得","之","，"],modern:["不","用","那","正確的方法","獲得","它","，"],alignments:[[0,0,""],[1,1,""],[2,2,""],[3,3,""],[4,4,""],[5,5,""],[6,6,""]],parsing:"",comment:"文白完全一貫的句例。"},{id:"index_003",classical:["△","△","△"],modern:["▽","▼","▼"],alignments:[[0,0,""],[1,1,"~"],[2,2,"*"]],parsing:"",comment:"通假字、古今字"},{id:"index_004",classical:["雖","有","槁","暴","，"],modern:["即使","又","枯乾","、","曬","，"],alignments:[[0,0,""],[1,1,"~"],[2,2,"~",{scope:1}],["2,3",3,"+",{scope:1}],[3,4,"*",{scope:1}],[4,5,""]],parsing:"",comment:"「有」是「又」的通假字。「暴」今天寫成「曝」，是古今字。"},{id:"index_005",classical:["△","△","△"],modern:["▽","▼","▽"],alignments:[[0,0,""],[1,1,"-"],[2,2,""]],parsing:"",comment:"字字落實，有限省譯，如「之」字結構詞用法"},{id:"index_006",classical:["欲","人","之","無","惑","也","難","矣","！"],modern:["想","人","的","沒有","疑惑","呢","困難","了","！"],alignments:[[0,0,""],[1,1,""],[2,2,"-"],[3,3,""],[4,4,""],[5,5,""],[6,6,""],[7,7,""],[8,8,""]],parsing:"",comment:"文言結構助詞「之」功能十分強大，白話與之平行的「的」功能狹窄得多，因此，很多結構助詞「之」在白話中都沒有對應的用法。"},{id:"index_007",classical:["△","△","△"],modern:["▼","▽","▽","▽"],alignments:[["<0",0,"+",{scope:1}],[0,1,"",{scope:1}],[1,2,""],[2,3,""]],parsing:"",comment:"不增字為訓，有限增譯，如補增承上下文省略的主賓語"},{id:"index_008",classical:["不","仁","者","，","不","可","以","久","處","約","，"],modern:["不","仁德","的人","，","不","可以","憑","它","長久","置身","在","貧困","中","，"],alignments:[[0,0,""],[1,1,""],[2,2,""],[3,3,""],[4,4,""],[5,5,""],[6,6,"",{scope:1}],["6",7,"+",{scope:1}],[7,8,""],[8,9,""],["9",10,"+",{scope:2}],[9,11,"",{scope:2}],["9",12,"+",{scope:2}],[10,13,""]],parsing:"",comment:"「以」字後省略了代詞「之」。文言表示地方，不需前置介詞和方位詞「在......中」，白話須增充。"},{id:"index_009",classical:["△","△","△"],modern:["▼","▼","▽"],alignments:[[0,2,""],[1,0,"^",{group:1}],[2,1,"^",{group:1}]],parsing:"",comment:"語序一致，有限語序倒置，如修飾語後置倒置為前置"},{id:"index_010",classical:["青","，","取","之","於","藍","，","而","青","於","藍","；"],modern:["藍色","，","從","藍草","取得","它","，","但","比","藍草","藍","；"],alignments:[[0,0,""],[1,1,""],[2,4,""],[3,5,""],[4,2,"^",{group:1}],[5,3,"^",{group:1}],[6,6,""],[7,7,"",{alt:["卻"]}],[8,10,""],[9,8,"^",{group:2}],[10,9,"^",{group:2}],[11,11,""]],parsing:"",comment:"文言修飾成份後置在動詞之後，白話則前置於動詞之前。在文言中，這種不同於白話的語序是最正常的結構，因此不能稱之為「倒裝」。不能把文言與與白話語序不同的結構視為倒裝。"},{id:"index_011",classical:["△","△","△"],modern:["▽","▼","▽","▼"],alignments:[[0,0,""],[1,1,"x",{frame:1}],[2,2,""],[1,"3","x",{frame:1}]],parsing:"",comment:"結構一致，有限句子重構，如使動、意動、為動等活用"},{id:"index_012",classical:["則","恥","師","焉","，"],modern:["就","認為","以","人","為","師","羞恥","呢","，"],alignments:[[0,0,""],[1,1,"x",{frame:1,alt:["感到"]}],[1,"6","x",{frame:1}],[2,"2","x",{frame:2}],[2,"3","x",{frame:2}],[2,"4","x",{frame:2}],[2,5,"x",{frame:2}],[3,7,""],[4,8,""]],parsing:"",comment:"此句有兩個意動的活用重構。第一個活用是把略複雜的句子結構變成簡單的主動賓句子，第二個活用是名詞作動詞用。注意，中文不論文言或白話，動詞都可以很自由地當作名詞用，因此不算活用。"},{id:"index_013",classical:["△","△","△"],modern:["▽","▼","▽"],alignments:[[0,0,""],[1,1,"#",{note:[1,"◆"]}],[2,2,""]],parsing:"",comment:"字詞本位，有限句子本位，補充上下文意"},{id:"index_014",classical:["冰","，","水","為","之","，"],modern:["冰","，","水","做","它","，"],alignments:[[0,0,""],[1,1,""],[2,2,""],[3,3,"#",{note:[1,"變做"]}],[4,4,""],[5,5,""]],parsing:"",comment:"「為」是文言的超級動詞，指任何動作或關係，在不同上下文中，有不同的具體意義。"}],rabbitwaiting:[{id:"hanfeizi-rabbitwaiting-001",classical:["守","株","待","兔"],modern:["守着","樹樁","等待","兔子"],alignments:[[0,0,""],[1,1,""],[2,2,""],[3,3,""]],parsing:"守着樹樁等待兔子。",comment:"標題，文白完全一貫"},{id:"hanfeizi-rabbitwaiting-002",classical:["宋","人","有","耕","者","，"],modern:["宋國","人","有","一","個","耕田","的人","，"],alignments:[[0,0,""],[1,1,""],[2,2,""],["<<3",3,"+",{scope:1}],["<3",4,"+",{scopes:[1,2]}],[3,5,""],[4,6,"",{scope:2}],[5,7,""]],parsing:"宋國有一個耕田的人，",comment:"增數量詞「一個」"},{id:"hanfeizi-rabbitwaiting-003",classical:["田","中","有","株","，"],modern:["田","中","有","一","棵","樹樁","，"],alignments:[[0,0,""],[1,1,""],[2,2,""],["<<3",3,"+",{scope:1}],["<3",4,"+",{scopes:[1,2]}],[3,5,"",{scope:2}],[4,6,""]],parsing:"田中有一棵樹樁，",comment:"增數量詞「一棵」"},{id:"hanfeizi-rabbitwaiting-004",classical:["兔","走","觸","株","，"],modern:["一","隻","兔子","跑過","，","撞上","樹樁","，"],alignments:[["<<0",0,"+",{scope:1}],["<0",1,"+",{scopes:[1,2]}],[0,2,"",{scope:2}],[1,3,""],["1,2",4,"+"],[2,5,""],[3,6,""],[4,7,""]],parsing:"一隻兔子跑過，撞上樹樁，",comment:"增數量詞「一隻」、連動句增逗號"},{id:"hanfeizi-rabbitwaiting-005",classical:["折","頸","而","亡","。"],modern:["折斷","頸項","而","死亡","。"],alignments:[[0,0,""],[1,1,""],[2,2,""],[3,3,""],[4,4,""]],parsing:"折斷頸項而死亡。",comment:"「而」字是文言最純粹的連接詞，作用就是銜接上下文，僅此而已。上下文的關係最基本有兩大類：順接、逆接。順接和逆接當然各有更仔細的分類，如順接可分為時間承接、因果關係等，逆接可以分為轉折、讓步等，不過，「而」字本身其實並沒有這些上下文的意味，因此，一般而言，順接對譯為「而」，逆接對譯為「但是」或「卻」即可。"},{id:"hanfeizi-rabbitwaiting-006",classical:["因","釋","其","耒","而","守","株","，"],modern:["耕田的人","於是","放下","他的","農具","而","守着","樹樁","，"],alignments:[["<0",0,"+"],[0,1,""],[1,2,""],[2,3,""],[3,4,""],[4,5,""],[5,6,""],[6,7,""],[7,8,""]],parsing:"耕田的人於是放下他的農具而守着樹樁，",comment:"增施事者「耕田的人」"},{id:"hanfeizi-rabbitwaiting-007",classical:["冀","復","得","兔","。"],modern:["希望","又再","得到","兔子","。"],alignments:[[0,0,""],[1,1,""],[2,2,""],[3,3,""],[4,4,""]],parsing:"希望再得到兔子。",comment:"再是兩次，復＝又，不限次數，所以不能只對譯為「再」。"},{id:"hanfeizi-rabbitwaiting-008",classical:["兔","不","可","復","得","，"],modern:["兔子","不","可以","又再","得到","，"],alignments:[[0,0,""],[1,1,""],[2,2,""],[3,3,""],[4,4,""],[5,5,""]],parsing:"兔子不可以又再得到，",comment:""},{id:"hanfeizi-rabbitwaiting-009",classical:["而","身","為","宋","國","笑","。"],modern:["但","自己","卻","被","宋國","國","嘲笑","。"],alignments:[[0,0,"",{scope:1}],["0>",2,"+",{scope:1}],[1,1,""],[2,3,""],[3,4,""],[4,5,"-"],[5,6,""],[6,7,""]],parsing:"而自己卻被宋國嘲笑。",comment:"被動句例。「而」字後增副詞「卻」，表示逆接。「國」字白話重複可省略。文言中笑是嘲笑，貶義。"}]},I={chapters:M,sentencesByChapter:L};function k(t){return/^[，。、；：？！「」『』（）〈〉〔〕【】""''·…—\-\.,;:?!()[\]{}'"]+$/.test(t)}function P(t){if(typeof t=="number")return{type:"normal",index:t,display:`c-${t}`,triggers:[t]};const o=String(t);if(o.includes(",")){const e=o.split(",");return{type:"between",before:parseInt(e[0]),after:parseInt(e[1]),display:o,triggers:[parseInt(e[0]),parseInt(e[1])]}}if(o.includes(">")){const e=parseInt(o.replace(">",""));return{type:"after",index:e,display:o,triggers:[e]}}if(o.includes("<")){const e=parseInt(o.replace("<",""));return{type:"before",index:e,display:o,triggers:[e]}}return{type:"normal",index:parseInt(o),display:`c-${o}`,triggers:[parseInt(o)]}}function R(t,o){if(!t||!o||k(t)||k(o))return null;if(t===o)return{category:"identical",subtype:"identical"};const e=[...t].length,r=[...o].length;if(r>e&&o.includes(t))return o.startsWith(t)?{category:"extension",subtype:"forward"}:o.endsWith(t)?{category:"extension",subtype:"backward"}:{category:"extension",subtype:"middle"};if(e>r&&t.includes(o))return{category:"extension",subtype:"compression"};const i=new Set([...t]),c=new Set([...o]),g=[...i].filter(n=>c.has(n));return g.length===0?{category:"substitution",subtype:"complete"}:e>=2?{category:"morpheme_retention",subtype:"morpheme_retention",sharedChars:g}:{category:"substitution",subtype:"complete"}}function _(){const t=I.chapters,o=I.sentencesByChapter,e={totalChapters:t.length,chaptersData:[],totalSentences:0,typeStats:{natural:0,ellipsis:0,addition:0,paraphrase:0,reorder:0,reconstruction:0,loan:0,derivate:0},tokenTypeStats:{natural:0,ellipsis:0,addition:0,paraphrase:0,reorder:0,reconstruction:0,loan:0,derivate:0},modernTokenTypeStats:{natural:0,ellipsis:0,addition:0,paraphrase:0,reorder:0,reconstruction:0,loan:0,derivate:0},additionEventStats:{total:0,byChapter:{},bySentence:{}},additionAnchorStats:{uniqueAnchors:new Set,anchorHitsTotal:0,byChapterUnique:{},byChapterHits:{}},totalClassicalTokensNonPunct:0,totalModernTokensNonPunct:0,classicalTokenFreq:{},modernTokenFreq:{},wordFormationStats:{analyzed:0,identical:0,extension:{total:0,forward:0,backward:0,middle:0,compression:0},morphemeRetention:{total:0},substitution:{total:0,complete:0},byAlignmentType:{natural:{identical:0,extension:0,morpheme_retention:0,substitution:0},ellipsis:{identical:0,extension:0,morpheme_retention:0,substitution:0},paraphrase:{identical:0,extension:0,morpheme_retention:0,substitution:0},reorder:{identical:0,extension:0,morpheme_retention:0,substitution:0},reconstruction:{identical:0,extension:0,morpheme_retention:0,substitution:0},loan:{identical:0,extension:0,morpheme_retention:0,substitution:0},derivate:{identical:0,extension:0,morpheme_retention:0,substitution:0}},examples:{identical:[],extension_forward:[],extension_backward:[],extension_middle:[],extension_compression:[],morpheme_retention:[],substitution_complete:[]}}};return t.forEach(r=>{const i=o[r.id]||[];e.chaptersData.push({id:r.id,name:r.name,author:r.author,sentenceCount:i.length}),e.totalSentences+=i.length,i.forEach(c=>{const g=c.classical.filter(m=>!k(m));e.totalClassicalTokensNonPunct+=g.length;const n=c.modern.filter(m=>!k(m));e.totalModernTokensNonPunct+=n.length,c.classical.forEach(m=>{k(m)||(e.classicalTokenFreq[m]=(e.classicalTokenFreq[m]||0)+1)}),c.modern.forEach(m=>{k(m)||(e.modernTokenFreq[m]=(e.modernTokenFreq[m]||0)+1)});const h={};c.classical.forEach((m,d)=>{k(m)||(h[d]=new Set)});const p={};c.modern.forEach((m,d)=>{k(m)||(p[d]=new Set)});const v=new Set;c.alignments.forEach(m=>{var T;const[d,b,y]=m,a=y||"",u=typeof b=="string"?parseInt(b,10):b;if(a.includes("-")&&v.add("ellipsis"),a.includes("+")&&v.add("addition"),a.includes("#")&&v.add("paraphrase"),a.includes("^")&&v.add("reorder"),a.includes("x")&&v.add("reconstruction"),a.includes("~")&&v.add("loan"),a.includes("*")&&v.add("derivate"),a.includes("+")){if(typeof u=="number"&&!Number.isNaN(u)){const l=(T=c.modern)==null?void 0:T[u];l!==void 0&&!k(l)&&(e.additionEventStats.total++,e.additionEventStats.byChapter[r.id]=(e.additionEventStats.byChapter[r.id]||0)+1,e.additionEventStats.bySentence[c.id]=(e.additionEventStats.bySentence[c.id]||0)+1)}const f=P(d),s=(f==null?void 0:f.triggers)||[];e.additionAnchorStats.byChapterUnique[r.id]||(e.additionAnchorStats.byChapterUnique[r.id]=new Set),e.additionAnchorStats.byChapterHits[r.id]||(e.additionAnchorStats.byChapterHits[r.id]=0),s.forEach(l=>{if(typeof l=="number"){const S=`c-${l}`;e.additionAnchorStats.uniqueAnchors.add(S),e.additionAnchorStats.byChapterUnique[r.id].add(S),e.additionAnchorStats.anchorHitsTotal++,e.additionAnchorStats.byChapterHits[r.id]++}})}a===""?typeof d=="number"&&h[d]!==void 0&&h[d].add("natural"):typeof d=="number"&&h[d]!==void 0&&(a.includes("-")&&h[d].add("ellipsis"),a.includes("#")&&h[d].add("paraphrase"),a.includes("^")&&h[d].add("reorder"),a.includes("x")&&h[d].add("reconstruction"),a.includes("~")&&h[d].add("loan"),a.includes("*")&&h[d].add("derivate")),typeof u=="number"&&!Number.isNaN(u)&&p[u]!==void 0&&(a===""?p[u].add("natural"):(a.includes("-")&&p[u].add("ellipsis"),a.includes("+")&&p[u].add("addition"),a.includes("#")&&p[u].add("paraphrase"),a.includes("^")&&p[u].add("reorder"),a.includes("x")&&p[u].add("reconstruction"),a.includes("~")&&p[u].add("loan"),a.includes("*")&&p[u].add("derivate")))}),v.has("ellipsis")&&e.typeStats.ellipsis++,v.has("addition")&&e.typeStats.addition++,v.has("paraphrase")&&e.typeStats.paraphrase++,v.has("reorder")&&e.typeStats.reorder++,v.has("reconstruction")&&e.typeStats.reconstruction++,v.has("loan")&&e.typeStats.loan++,v.has("derivate")&&e.typeStats.derivate++,c.alignments.every(m=>(m[2]||"")==="")&&e.typeStats.natural++,Object.keys(h).forEach(m=>{const d=h[m];d.size===0||d.size===1&&d.has("natural")?e.tokenTypeStats.natural++:(d.has("ellipsis")&&e.tokenTypeStats.ellipsis++,d.has("addition")&&e.tokenTypeStats.addition++,d.has("paraphrase")&&e.tokenTypeStats.paraphrase++,d.has("reorder")&&e.tokenTypeStats.reorder++,d.has("reconstruction")&&e.tokenTypeStats.reconstruction++,d.has("loan")&&e.tokenTypeStats.loan++,d.has("derivate")&&e.tokenTypeStats.derivate++)}),Object.keys(p).forEach(m=>{const d=p[m];d.size===0||d.size===1&&d.has("natural")?e.modernTokenTypeStats.natural++:(d.has("ellipsis")&&e.modernTokenTypeStats.ellipsis++,d.has("addition")&&e.modernTokenTypeStats.addition++,d.has("paraphrase")&&e.modernTokenTypeStats.paraphrase++,d.has("reorder")&&e.modernTokenTypeStats.reorder++,d.has("reconstruction")&&e.modernTokenTypeStats.reconstruction++,d.has("loan")&&e.modernTokenTypeStats.loan++,d.has("derivate")&&e.modernTokenTypeStats.derivate++)}),c.alignments.forEach(m=>{const[d,b,y]=m,a=y||"";if(typeof d!="number"||typeof b!="number"||a.includes("+"))return;const u=c.classical[d],T=c.modern[b];if(!u||!T)return;const f=R(u,T);if(!f)return;e.wordFormationStats.analyzed++,f.category==="identical"?e.wordFormationStats.identical++:f.category==="extension"?(e.wordFormationStats.extension.total++,e.wordFormationStats.extension[f.subtype]=(e.wordFormationStats.extension[f.subtype]||0)+1):f.category==="morpheme_retention"?e.wordFormationStats.morphemeRetention.total++:f.category==="substitution"&&(e.wordFormationStats.substitution.total++,e.wordFormationStats.substitution[f.subtype]=(e.wordFormationStats.substitution[f.subtype]||0)+1);let s="natural";a===""?s="natural":a.includes("-")?s="ellipsis":a.includes("#")?s="paraphrase":a.includes("^")?s="reorder":a.includes("x")?s="reconstruction":a.includes("~")?s="loan":a.includes("*")&&(s="derivate"),e.wordFormationStats.byAlignmentType[s]&&e.wordFormationStats.byAlignmentType[s][f.category]++;const l=f.category==="morpheme_retention"?"morpheme_retention":`${f.category}_${f.subtype}`,S=e.wordFormationStats.examples[l];S&&S.length<12&&S.push({classical:u,modern:T,sid:c.id,chapterId:r.id,chapterName:r.name})})})}),e.topClassicalTokens=Object.entries(e.classicalTokenFreq).sort((r,i)=>i[1]-r[1]).slice(0,50),e.topModernTokens=Object.entries(e.modernTokenFreq).sort((r,i)=>i[1]-r[1]).slice(0,50),e.allClassicalTokens=Object.entries(e.classicalTokenFreq).sort((r,i)=>i[1]-r[1]),e.allModernTokens=Object.entries(e.modernTokenFreq).sort((r,i)=>i[1]-r[1]),e}function F(t){const o=_();let e,r;t==="classical"?(e=o.allClassicalTokens,r="classical_tokens.csv"):(e=o.allModernTokens,r="modern_tokens.csv");let i="\uFEFF";e.forEach(([h,p])=>{i+=`${h},${p}
+`});const c=new Blob([i],{type:"text/csv;charset=utf-8;"}),g=document.createElement("a"),n=URL.createObjectURL(c);g.setAttribute("href",n),g.setAttribute("download",r),g.style.visibility="hidden",document.body.appendChild(g),g.click(),document.body.removeChild(g)}function O(){var r,i,c,g;const t=_(),o=document.getElementById("statsContainer");if(!o)return;const e=`
+        <div class="stats-section">
+            <h3>語料庫概覽 Corpus Overview</h3>
+            <div class="stats-grid">
+                <div class="stats-item">
+                    <div class="number">${t.totalChapters}</div>
+                    <div class="label">篇章數 Chapters</div>
+                </div>
+                <div class="stats-item">
+                    <div class="number">${t.totalSentences}</div>
+                    <div class="label">句子總數 Total Sentences</div>
+                </div>
+                <div class="stats-item">
+                    <div class="number">${Object.keys(t.classicalTokenFreq).length}</div>
+                    <div class="label">文言詞彙數 Classical Tokens (Unique)</div>
+                </div>
+                <div class="stats-item">
+                    <div class="number">${Object.values(t.classicalTokenFreq).reduce((n,h)=>n+h,0)}</div>
+                    <div class="label">文言詞彙總數 Classical Tokens (Total)</div>
+                </div>
+                <div class="stats-item">
+                    <div class="number">${Object.keys(t.modernTokenFreq).length}</div>
+                    <div class="label">白話詞彙數 Modern Tokens (Unique)</div>
+                </div>
+                <div class="stats-item">
+                    <div class="number">${Object.values(t.modernTokenFreq).reduce((n,h)=>n+h,0)}</div>
+                    <div class="label">白話詞彙總數 Modern Tokens (Total)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h3>各篇章句子數 Sentences by Chapter</h3>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>篇章 Chapter</th>
+                        <th>作者 Author</th>
+                        <th>句數 Sentences</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${t.chaptersData.map(n=>`
+                        <tr>
+                            <td>${n.name}</td>
+                            <td>${n.author}</td>
+                            <td>${n.sentenceCount}</td>
+                        </tr>
+                    `).join("")}
+                    <tr style="font-weight: bold; background: #f8f9fa;">
+                        <td colspan="2">總計 Total</td>
+                        <td>${t.totalSentences}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="stats-section">
+            <h3>對譯類型統計 Translation Type Statistics</h3>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>類型 Type</th>
+                        <th>代碼 Code</th>
+                        <th>句子數 Sentences</th>
+                        <th>文言詞數 Classical Tokens</th>
+                        <th>白話詞數 Modern Tokens</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="type-badge natural">自然對應</span></td>
+                        <td>Type 0</td>
+                        <td>${t.typeStats.natural} (${(t.typeStats.natural/t.totalSentences*100).toFixed(1)}% 完全自然句)</td>
+                        <td>${t.tokenTypeStats.natural} (${(t.tokenTypeStats.natural/t.totalClassicalTokensNonPunct*100).toFixed(1)}%)</td>
+                        <td>${t.modernTokenTypeStats.natural} (${(t.modernTokenTypeStats.natural/t.totalModernTokensNonPunct*100).toFixed(1)}%)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="type-badge ellipsis">省譯</span></td>
+                        <td>Type 1 (-)</td>
+                        <td>${t.typeStats.ellipsis} (${(t.typeStats.ellipsis/t.totalSentences*100).toFixed(1)}%)</td>
+                        <td>${t.tokenTypeStats.ellipsis} (${(t.tokenTypeStats.ellipsis/t.totalClassicalTokensNonPunct*100).toFixed(1)}%)</td>
+                        <td>${t.modernTokenTypeStats.ellipsis} (${(t.modernTokenTypeStats.ellipsis/t.totalModernTokensNonPunct*100).toFixed(1)}%)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="type-badge addition">增譯</span></td>
+                        <td>Type 2 (+)</td>
+                        <td>${t.typeStats.addition} (${(t.typeStats.addition/t.totalSentences*100).toFixed(1)}%)</td>
+                        <td>
+                            ${t.tokenTypeStats.addition} (${(t.tokenTypeStats.addition/t.totalClassicalTokensNonPunct*100).toFixed(1)}%)
+                            <div style="margin-top:6px; font-size:12px; color:#7f8c8d; line-height:1.5;">
+                                <div><strong>增譯事件</strong>：${((r=t.additionEventStats)==null?void 0:r.total)||0}</div>
+                                <div><strong>增譯錨點(去重)</strong>：${((c=(i=t.additionAnchorStats)==null?void 0:i.uniqueAnchors)==null?void 0:c.size)||0}</div>
+                                <div><strong>錨點觸發</strong>：${((g=t.additionAnchorStats)==null?void 0:g.anchorHitsTotal)||0}</div>
+                            </div>
+                        </td>
+                        <td>${t.modernTokenTypeStats.addition} (${(t.modernTokenTypeStats.addition/t.totalModernTokensNonPunct*100).toFixed(1)}%)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="type-badge paraphrase">文意</span></td>
+                        <td>Type 3 (#)</td>
+                        <td>${t.typeStats.paraphrase} (${(t.typeStats.paraphrase/t.totalSentences*100).toFixed(1)}%)</td>
+                        <td>${t.tokenTypeStats.paraphrase} (${(t.tokenTypeStats.paraphrase/t.totalClassicalTokensNonPunct*100).toFixed(1)}%)</td>
+                        <td>${t.modernTokenTypeStats.paraphrase} (${(t.modernTokenTypeStats.paraphrase/t.totalModernTokensNonPunct*100).toFixed(1)}%)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="type-badge reorder">語序倒置</span></td>
+                        <td>Type 4 (^)</td>
+                        <td>${t.typeStats.reorder} (${(t.typeStats.reorder/t.totalSentences*100).toFixed(1)}%)</td>
+                        <td>${t.tokenTypeStats.reorder} (${(t.tokenTypeStats.reorder/t.totalClassicalTokensNonPunct*100).toFixed(1)}%)</td>
+                        <td>${t.modernTokenTypeStats.reorder} (${(t.modernTokenTypeStats.reorder/t.totalModernTokensNonPunct*100).toFixed(1)}%)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="type-badge reconstruction">重構</span></td>
+                        <td>Type 5 (x)</td>
+                        <td>${t.typeStats.reconstruction} (${(t.typeStats.reconstruction/t.totalSentences*100).toFixed(1)}%)</td>
+                        <td>${t.tokenTypeStats.reconstruction} (${(t.tokenTypeStats.reconstruction/t.totalClassicalTokensNonPunct*100).toFixed(1)}%)</td>
+                        <td>${t.modernTokenTypeStats.reconstruction} (${(t.modernTokenTypeStats.reconstruction/t.totalModernTokensNonPunct*100).toFixed(1)}%)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="type-badge loan">通假</span></td>
+                        <td>Type 6 (~)</td>
+                        <td>${t.typeStats.loan} (${(t.typeStats.loan/t.totalSentences*100).toFixed(1)}%)</td>
+                        <td>${t.tokenTypeStats.loan} (${(t.tokenTypeStats.loan/t.totalClassicalTokensNonPunct*100).toFixed(1)}%)</td>
+                        <td>${t.modernTokenTypeStats.loan} (${(t.modernTokenTypeStats.loan/t.totalModernTokensNonPunct*100).toFixed(1)}%)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="type-badge derivate">古今字</span></td>
+                        <td>Type 7 (*)</td>
+                        <td>${t.typeStats.derivate} (${(t.typeStats.derivate/t.totalSentences*100).toFixed(1)}%)</td>
+                        <td>${t.tokenTypeStats.derivate} (${(t.tokenTypeStats.derivate/t.totalClassicalTokensNonPunct*100).toFixed(1)}%)</td>
+                        <td>${t.modernTokenTypeStats.derivate} (${(t.modernTokenTypeStats.derivate/t.totalModernTokensNonPunct*100).toFixed(1)}%)</td>
+                    </tr>
+                    <tr style="font-weight: bold; background: #f8f9fa;">
+                        <td colspan="2">總計 Total</td>
+                        <td>${t.totalSentences} (100%)</td>
+                        <td>${t.totalClassicalTokensNonPunct} (100%)</td>
+                        <td>${t.totalModernTokensNonPunct} (100%)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="font-size: 12px; color: #7f8c8d; margin-top: 10px;">
+                * 句子數：包含該類型的句子數量（每句每類型最多計 1 次；一句可包含多種類型，故百分比總和可能超過 100%）<br>
+                * 文言詞數：涉及該類型的文言詞彙數量（不含標點；以「句內詞位」計次；一詞可涉及多種類型，故百分比總和可能超過 100%；注意：Design C 下增譯（+）不計入文言詞數，而改以「增譯事件／增譯錨點」另行報告）<br>
+                * 白話詞數：涉及該類型的白話詞彙數量（不含標點；以「句內詞位」計次；一詞可涉及多種類型，故百分比總和可能超過 100%；包含 indirect 對齊）<br>
+                * 增譯事件：每條包含（+）且對應白話詞非標點的對齊，計 1 次<br>
+                * 增譯錨點：所有（+）對齊所指向的文言 anchor 詞位（去重）；可同時提供錨點觸發次數（hits）<br>
+                * 自然對應（句子）：指全句皆為自然對應的句子<br>
+                * 自然對應（文言詞/白話詞）：指該詞位的所有對齊皆為自然對應
+            </p>
+        </div>
+
+        <div class="stats-section">
+            <h3>詞形關係統計 Word-Formation Analysis</h3>
+            <p style="font-size:13px; color:#7f8c8d; margin-bottom:15px; line-height:1.7;">
+                分析文言詞與對應白話詞之間的字形關係。此分析直接檢視每一對（文言詞 → 白話詞）之間共享字符的情況，
+                將詞形關係分為四大類型：
+                <strong>保留 Retention</strong>（完全相同）、
+                <strong>擴展 Augmentation</strong>（文言詞作為連續字符保留於白話詞中）、
+                <strong>語素保留 Morpheme Retention</strong>（多字文言詞中至少有一個語素保留於白話詞）、
+                <strong>替換 Substitution</strong>（字符層面無連續重疊；可分完全替換與偶然重疊）。
+                此四層分類為「文白一貫」論點提供更精細的量化證據：
+                <em>保留＋擴展</em> 代表詞彙層面整體的一貫性；
+                加上 <em>語素保留</em> 則可衡量「即使整詞被換，仍保留詞內語素」的廣義一貫性。<br>
+                <em>僅分析直接對譯詞對，不含增譯（無文言錨點）及 indirect 重構對齊。</em>
+            </p>
+
+            ${(()=>{const n=t.wordFormationStats,h=n.analyzed||1,p=s=>(s/h*100).toFixed(1),v=n.identical,$=n.extension.total,m=n.morphemeRetention.total,d=n.substitution.total,b=p(v+$),y=p(v+$+m),a=`
+                    <div class="stats-grid" style="margin-bottom:20px;">
+                        <div class="stats-item" style="background:#e8f8f5;">
+                            <div class="number" style="color:#1abc9c;">${v}</div>
+                            <div class="label">保留 Retention<br>(${p(v)}%)</div>
+                        </div>
+                        <div class="stats-item" style="background:#fef9e7;">
+                            <div class="number" style="color:#f39c12;">${$}</div>
+                            <div class="label">擴展 Augmentation<br>(${p($)}%)</div>
+                        </div>
+                        <div class="stats-item" style="background:#e8f4fc;">
+                            <div class="number" style="color:#3498db;">${m}</div>
+                            <div class="label">語素保留 Morpheme Retention<br>(${p(m)}%)</div>
+                        </div>
+                        <div class="stats-item" style="background:#fdf2f2;">
+                            <div class="number" style="color:#e74c3c;">${d}</div>
+                            <div class="label">替換 Substitution<br>(${p(d)}%)</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="number">${n.analyzed}</div>
+                            <div class="label">已分析詞對<br>Analyzed Pairs</div>
+                        </div>
+                        <div class="stats-item" style="background:#eaf6ff;">
+                            <div class="number" style="color:#2980b9;">${b}%</div>
+                            <div class="label">嚴格一貫率<br>Retention + Augmentation</div>
+                        </div>
+                        <div class="stats-item" style="background:#e0f7fa;">
+                            <div class="number" style="color:#0097a7;">${y}%</div>
+                            <div class="label">寬鬆一貫率<br>+ Morpheme Retention</div>
+                        </div>
+                    </div>
+                `,u=`
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>主類型 Category</th>
+                                <th>子類型 Subtype</th>
+                                <th>次數 Count</th>
+                                <th>佔比 %</th>
+                                <th>範例 Examples</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="type-badge natural">保留</span></td>
+                                <td>同形 Identical</td>
+                                <td>${n.identical}</td>
+                                <td>${p(n.identical)}%</td>
+                                <td style="font-size:12px; color:#7f8c8d;">
+                                    ${(n.examples.identical||[]).slice(0,5).map(s=>`<span style="margin-right:8px;">${s.classical}→${s.modern}</span>`).join("")}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td rowspan="4"><span class="type-badge addition">擴展</span></td>
+                                <td>後加 Forward (樂→樂器)</td>
+                                <td>${n.extension.forward}</td>
+                                <td>${p(n.extension.forward)}%</td>
+                                <td style="font-size:12px; color:#7f8c8d;">
+                                    ${(n.examples.extension_forward||[]).slice(0,5).map(s=>`<span style="margin-right:8px;">${s.classical}→${s.modern}</span>`).join("")}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>前加 Backward (樂→快樂)</td>
+                                <td>${n.extension.backward}</td>
+                                <td>${p(n.extension.backward)}%</td>
+                                <td style="font-size:12px; color:#7f8c8d;">
+                                    ${(n.examples.extension_backward||[]).slice(0,5).map(s=>`<span style="margin-right:8px;">${s.classical}→${s.modern}</span>`).join("")}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>中間 Middle</td>
+                                <td>${n.extension.middle||0}</td>
+                                <td>${p(n.extension.middle||0)}%</td>
+                                <td style="font-size:12px; color:#7f8c8d;">
+                                    ${(n.examples.extension_middle||[]).slice(0,5).map(s=>`<span style="margin-right:8px;">${s.classical}→${s.modern}</span>`).join("")}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>縮略 Compression</td>
+                                <td>${n.extension.compression||0}</td>
+                                <td>${p(n.extension.compression||0)}%</td>
+                                <td style="font-size:12px; color:#7f8c8d;">
+                                    ${(n.examples.extension_compression||[]).slice(0,5).map(s=>`<span style="margin-right:8px;">${s.classical}→${s.modern}</span>`).join("")}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="type-badge reorder">語素保留</span></td>
+                                <td>至少一個語素保留 (小人→道德平凡的人)</td>
+                                <td>${n.morphemeRetention.total}</td>
+                                <td>${p(n.morphemeRetention.total)}%</td>
+                                <td style="font-size:12px; color:#7f8c8d;">
+                                    ${(n.examples.morpheme_retention||[]).slice(0,5).map(s=>`<span style="margin-right:8px;">${s.classical}→${s.modern}</span>`).join("")}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="type-badge paraphrase">替換</span></td>
+                                <td>完全 Complete (無字符重疊或僅偶然重疊)</td>
+                                <td>${n.substitution.complete||0}</td>
+                                <td>${p(n.substitution.complete||0)}%</td>
+                                <td style="font-size:12px; color:#7f8c8d;">
+                                    ${(n.examples.substitution_complete||[]).slice(0,5).map(s=>`<span style="margin-right:8px;">${s.classical}→${s.modern}</span>`).join("")}
+                                </td>
+                            </tr>
+                            <tr style="font-weight:bold; background:#f8f9fa;">
+                                <td colspan="2">總計 Total Analyzed</td>
+                                <td>${n.analyzed}</td>
+                                <td>100%</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `,f=`
+                    <h4 style="font-size:14px; color:#2c3e50; margin-top:24px; margin-bottom:10px;">
+                        詞形關係 × 對譯類型交叉表 Word-Formation × Alignment Type
+                    </h4>
+                    <p style="font-size:12px; color:#7f8c8d; margin-bottom:10px;">
+                        觀察不同對譯類型下的詞形分布。例如：自然對應中 <em>保留＋擴展</em> 應接近 100%；
+                        文意補充（#）中 <em>替換</em> 及 <em>語素保留</em> 比例會顯著提高。
+                    </p>
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>對譯類型</th>
+                                <th style="background:#e8f8f5;">保留 Retention</th>
+                                <th style="background:#fef9e7;">擴展 Augmentation</th>
+                                <th style="background:#e8f4fc;">語素保留 Morpheme Retention</th>
+                                <th style="background:#fdf2f2;">替換 Substitution</th>
+                                <th>合計</th>
+                                <th>嚴格一貫率</th>
+                                <th>寬鬆一貫率</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${[{key:"natural",label:"自然",cls:"natural"},{key:"ellipsis",label:"省譯",cls:"ellipsis"},{key:"paraphrase",label:"文意",cls:"paraphrase"},{key:"reorder",label:"倒置",cls:"reorder"},{key:"reconstruction",label:"重構",cls:"reconstruction"},{key:"loan",label:"通假",cls:"loan"},{key:"derivate",label:"古今",cls:"derivate"}].map(s=>{const l=t.wordFormationStats.byAlignmentType[s.key]||{identical:0,extension:0,morpheme_retention:0,substitution:0},S=l.identical+l.extension+l.morpheme_retention+l.substitution,E=S>0?((l.identical+l.extension)/S*100).toFixed(1):"—",B=S>0?((l.identical+l.extension+l.morpheme_retention)/S*100).toFixed(1):"—",C=j=>S>0?(j/S*100).toFixed(1):"0.0";return`
+                                    <tr>
+                                        <td><span class="type-badge ${s.cls}">${s.label}</span></td>
+                                        <td>${l.identical} (${C(l.identical)}%)</td>
+                                        <td>${l.extension} (${C(l.extension)}%)</td>
+                                        <td>${l.morpheme_retention} (${C(l.morpheme_retention)}%)</td>
+                                        <td>${l.substitution} (${C(l.substitution)}%)</td>
+                                        <td>${S}</td>
+                                        <td style="font-weight:600; color:#2980b9;">${E}${S>0?"%":""}</td>
+                                        <td style="font-weight:600; color:#0097a7;">${B}${S>0?"%":""}</td>
+                                    </tr>
+                                `}).join("")}
+                        </tbody>
+                    </table>
+                `;return a+u+f})()}
+
+            <p style="font-size: 12px; color: #7f8c8d; margin-top: 15px; line-height:1.7;">
+                * <strong>保留 Retention</strong>：文言詞與白話譯詞字符完全相同（如 天→天）。<br>
+                * <strong>擴展 Augmentation</strong>：文言詞作為連續字符保留在白話譯詞之中。<br>
+                &nbsp;&nbsp;– 後加 Forward：文言詞在白話詞左端（樂→樂器、鋤→鋤頭）。<br>
+                &nbsp;&nbsp;– 前加 Backward：文言詞在白話詞右端（樂→快樂、父→父親）。<br>
+                &nbsp;&nbsp;– 中間 Middle：文言詞嵌於白話詞中間（罕見）。<br>
+                &nbsp;&nbsp;– 縮略 Compression：白話反為文言詞之子串（罕見）。<br>
+                * <strong>語素保留 Morpheme Retention</strong>（新增第四類）：多字文言詞（≥2 字）雖未作為連續字符保留，
+                但至少有一個字符（語素）保留於白話詞中。例：<em>小人→道德平凡的人</em>（人 保留）；
+                <em>治生→維持生活</em>（生 保留）。此類揭示「整詞被替換，但詞內語素仍得保留」的細微一貫性。<br>
+                * <strong>替換 Substitution</strong>：文言詞未以連續字符出現在白話詞中，無字符共享或僅有偶然字符重疊（如 君子→道德高尚的人）。<br>
+                * <strong>嚴格一貫率 Strict Consistency</strong>：保留＋擴展 佔比，量化整詞層級之一貫性。<br>
+                * <strong>寬鬆一貫率 Broad Consistency</strong>：保留＋擴展＋語素保留 佔比，量化含語素層級之廣義一貫性。
+            </p>
+        </div>
+
+        <div class="stats-section">
+            <h3>高頻文言詞彙 Top Classical Tokens (Top 50)</h3>
+            <div class="token-freq-list">
+                ${t.topClassicalTokens.map(([n,h])=>`
+                    <span class="token-freq-item classical-token">
+                        <span class="token">${n}</span>
+                        <span class="freq">×${h}</span>
+                    </span>
+                `).join("")}
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h3>高頻白話詞彙 Top Modern Tokens (Top 50)</h3>
+            <div class="token-freq-list">
+                ${t.topModernTokens.map(([n,h])=>`
+                    <span class="token-freq-item modern-token">
+                        <span class="token">${n}</span>
+                        <span class="freq">×${h}</span>
+                    </span>
+                `).join("")}
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h3>下載詞彙數據 Download Token Data</h3>
+            <div class="download-buttons">
+                <button class="download-btn classical-btn" onclick="downloadTokensCSV('classical')">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    下載全部文言詞彙 (CSV)
+                </button>
+                <button class="download-btn modern-btn" onclick="downloadTokensCSV('modern')">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    下載全部白話詞彙 (CSV)
+                </button>
+            </div>
+        </div>
+    `;o.innerHTML=e}function x(t,o){const e=document.getElementById("dataStatus");e&&(e.className="data-status "+t,e.textContent=o,t==="success"&&setTimeout(()=>{e.className="data-status"},5e3))}function z(t){document.getElementById("urlModalOverlay").classList.remove("active")}function N(){const t=document.querySelector('input[name="dataMode"]:checked');return t?t.value:"replace"}function q(t){let o;try{o=JSON.parse(t)}catch(i){return{ok:!1,errorMessage:`JSON 解析錯誤 JSON parse error: ${i.message}`}}let e=[],r={};return o&&typeof o=="object"&&(Array.isArray(o.chapters)&&(e=o.chapters),o.sentencesByChapter&&typeof o.sentencesByChapter=="object"&&(r=o.sentencesByChapter)),e.length===0&&Object.keys(r).length===0?{ok:!1,errorMessage:'無法找到 chapters 或 sentencesByChapter 數據。請確認 JSON 格式為 {"chapters": [...], "sentencesByChapter": {...}}'}:{ok:!0,chapters:e,sentencesByChapter:r}}function A(t,o,e,r){const i=new Set(t.map(n=>n.id));let c=0,g=0;return e.forEach(n=>{i.has(n.id)||(t.push(n),c++)}),Object.keys(r).forEach(n=>{if(!o[n])o[n]=r[n].slice(),g+=r[n].length;else{const h=new Set(o[n].map(p=>p.id));r[n].forEach(p=>{h.has(p.id)||(o[n].push(p),g++)})}}),{addedChapters:c,addedSentences:g}}function J({appState:t,sampleChapters:o,sampleSentencesByChapter:e,onCorpusChanged:r}){const i=JSON.parse(JSON.stringify(o)),c=JSON.parse(JSON.stringify(e));function g(){return JSON.stringify(t.chapters,null,4)}function n(){return JSON.stringify(t.sentencesByChapter,null,4)}function h(){var u;const b=N(),y=t.chapters,a=t.sentencesByChapter;if(b==="replace")y.length=0,i.forEach(T=>y.push(T)),Object.keys(a).forEach(T=>delete a[T]),Object.keys(c).forEach(T=>{a[T]=c[T]}),document.getElementById("chaptersTextarea").value=g(),document.getElementById("sentencesTextarea").value=n();else{const{addedChapters:T,addedSentences:f}=A(y,a,i,c);document.getElementById("chaptersTextarea").value=g(),document.getElementById("sentencesTextarea").value=n(),x("success",`已追加數據 Data appended: ${T} 篇章, ${f} 句子`)}r(((u=y[0])==null?void 0:u.id)||"quanxue"),N()==="replace"&&x("success","已載入內建範例數據 Sample data loaded successfully")}function p(){var T;const b=document.getElementById("chaptersTextarea").value.trim(),y=document.getElementById("sentencesTextarea").value.trim();if(!b&&!y){x("error","請輸入數據 Please enter data");return}const a=t.chapters,u=t.sentencesByChapter;try{if(b){let s;try{s=JSON.parse(b)}catch(l){x("error",`篇章數據 JSON 解析錯誤: ${l.message}`),document.getElementById("chaptersTextarea").classList.add("error");return}if(s&&!Array.isArray(s)&&Array.isArray(s.chapters)&&(s=s.chapters),Array.isArray(s))a.length=0,s.forEach(l=>a.push(l));else{x("error","篇章數據應為 JSON 陣列 Chapters data should be a JSON array"),document.getElementById("chaptersTextarea").classList.add("error");return}}if(y){let s;try{s=JSON.parse(y)}catch(l){x("error",`句子數據 JSON 解析錯誤: ${l.message}`),document.getElementById("sentencesTextarea").classList.add("error");return}if(s&&s.sentencesByChapter&&typeof s.sentencesByChapter=="object"&&(s=s.sentencesByChapter),typeof s=="object"&&!Array.isArray(s))Object.keys(u).forEach(l=>delete u[l]),Object.keys(s).forEach(l=>{u[l]=s[l]});else{x("error","句子數據應為 JSON 物件 Sentences data should be a JSON object"),document.getElementById("sentencesTextarea").classList.add("error");return}}const f=((T=a[0])==null?void 0:T.id)||Object.keys(u)[0]||"";r(f),x("success",`數據已套用 Data applied: ${a.length} 篇章, ${Object.values(u).flat().length} 句子`),document.getElementById("chaptersTextarea").classList.remove("error"),document.getElementById("sentencesTextarea").classList.remove("error")}catch(f){x("error",`套用失敗: ${f.message}`),document.getElementById("chaptersTextarea").classList.add("error"),document.getElementById("sentencesTextarea").classList.add("error")}}function v(b){try{const y=q(b);if(!y.ok){x("error",y.errorMessage);return}const a=y.chapters,u=y.sentencesByChapter;if(N()==="replace")a.length>0&&(document.getElementById("chaptersTextarea").value=JSON.stringify(a,null,4)),Object.keys(u).length>0&&(document.getElementById("sentencesTextarea").value=JSON.stringify(u,null,4));else{const f=document.getElementById("chaptersTextarea").value.trim(),s=document.getElementById("sentencesTextarea").value.trim();let l=[],S={};if(f){try{l=JSON.parse(f)}catch{}Array.isArray(l)||(l=[])}if(s){try{S=JSON.parse(s)}catch{}(typeof S!="object"||Array.isArray(S))&&(S={})}const{addedChapters:E,addedSentences:B}=A(l,S,a,u);document.getElementById("chaptersTextarea").value=JSON.stringify(l,null,4),document.getElementById("sentencesTextarea").value=JSON.stringify(S,null,4),x("success",`已追加數據 Data appended: ${E} 篇章, ${B} 句子`)}p()}catch(y){x("error",`解析錯誤: ${y.message}`)}}function $(){const b=document.getElementById("urlInput").value.trim();if(!b){x("error","請輸入網址 Please enter a URL");return}const y=document.getElementById("urlConfirmBtn");y.disabled=!0,y.textContent="載入中...",fetch(b).then(a=>{if(!a.ok)throw new Error(`HTTP error! status: ${a.status}`);return a.text()}).then(a=>{z(),v(a)}).catch(a=>{x("error",`載入失敗 Load failed: ${a.message}`)}).finally(()=>{y.disabled=!1,y.textContent="載入 Load"})}function m(b){const y=b.target.files[0];if(!y)return;const a=new FileReader;a.onload=function(u){const T=u.target.result;v(T)},a.onerror=function(){x("error","檔案讀取失敗 Failed to read file")},a.readAsText(y),b.target.value=""}function d(){document.getElementById("chaptersTextarea").value=g(),document.getElementById("sentencesTextarea").value=n()}return{applyTextareaData:p,parseAndLoadData:v,loadOnlineData:$,handleFileLoad:m,loadSampleData:h,getChaptersAsString:g,getSentencesAsString:n,initDataTab:d}}function D(t){O()}const w=J({appState:I,sampleChapters:M,sampleSentencesByChapter:L,onCorpusChanged:D}),H=`
+<h2>C2MPT 分析器 Analyser</h2>
+
+<p>本工具聚焦於 <strong>統計</strong> — 對已載入語料計算每章節的篇幅、7 類標記分佈、詞形關係統計，以及可供 Excel 匯入的古／今漢語 token CSV。本工具與完整的 C2MPT Reader 共用同一語料格式，可直接互換 JSON。</p>
+
+<p>This tool is a focused <strong>statistics view</strong> over a loaded C2MPT corpus: chapter-level size, distribution of the seven markup types, word-formation analysis, and Excel-ready Classical / Modern token CSVs. It shares the corpus JSON format with the full C2MPT Reader; files are interchangeable.</p>
+
+<h2>載入語料 Loading a corpus</h2>
+
+<p><strong>數據</strong> 標籤有四種載入方式：</p>
+<ul>
+    <li><strong>載入範例 Load Sample</strong> — 內建的範例語料。</li>
+    <li><strong>載入檔案 Load File</strong> — 選一個 .txt / .json 本地檔。</li>
+    <li><strong>載入網址 Load URL</strong> — 從網址抓取 JSON（建議 HTTPS）。</li>
+    <li><strong>套用 Apply Textarea</strong> — 直接貼上 JSON 到下方兩欄，再按套用。</li>
+</ul>
+
+<p>載入範例、檔案或網址時，可選擇兩種模式：<br>When loading a sample, file or URL, choose one of two modes:</p>
+<ul>
+    <li><strong>取代 Replace</strong> — 以新語料取代現有語料。The new corpus replaces the current one.</li>
+    <li><strong>追加 Append</strong> — 將新語料併入現有語料，並按篇章及句子 ID 去除重複。The new corpus is merged into the current one, with duplicates removed by chapter and sentence ID.</li>
+</ul>
+<p>「套用」會以兩欄中的內容取代現有語料。Apply replaces the current corpus with the contents of the two boxes.</p>
+
+<h2>統計 Reading the statistics</h2>
+
+<p>統計卡片依序顯示：語料庫概覽、各篇章句子數、對譯類型統計（自然對應及 7 類標記的次數與百分比）、詞形關係統計、高頻文言詞彙（前 50）、高頻白話詞彙（前 50），以及下載按鈕。數字會在每次載入後自動更新。</p>
+
+<p>The stats panel shows, in order: corpus overview, sentences by chapter, translation-type statistics (natural plus the 7 markup types with counts and percentages), word-formation analysis, top 50 Classical tokens, top 50 Modern tokens, and a download-buttons section. All counts refresh automatically after any load.</p>
+
+<p>下載按鈕匯出 UTF-8 CSV（含 BOM，可直接 Excel 開啟）：</p>
+<ul>
+    <li><strong>下載古漢語 CSV Classical CSV</strong> — 古漢語 token 頻率表 <code>classical_tokens.csv</code>.</li>
+    <li><strong>下載現代漢語 CSV Modern CSV</strong> — 現代漢語 token 頻率表 <code>modern_tokens.csv</code>.</li>
+</ul>
+
+<h2>與 Reader 的分工 Relationship to the Reader</h2>
+
+<p>Reader 提供對譯、文本、詞典、索引及學習模式等完整功能；Analyser 只提供統計。兩者使用相同的統計方法。</p>
+<p>The Reader offers the full set of features, including parallel translation, text, dictionary, index and learning mode. The Analyser provides statistics only. Both use the same statistical methods.</p>
+<p><strong>注意：</strong>兩個工具的數據互不相通。在 Reader 載入的語料不會自動出現在 Analyser，需要在此重新載入。</p>
+<p><strong>Note:</strong> Data is not shared between the two tools. A corpus loaded in the Reader will not appear here automatically; load it again in the Analyser.</p>
+`;function U(){const t=document.querySelectorAll(".tab-button"),o=document.querySelectorAll(".tab-content");t.forEach(e=>e.addEventListener("click",()=>{const r=e.getAttribute("data-tab");t.forEach(i=>i.classList.toggle("active",i===e)),o.forEach(i=>i.classList.toggle("active",i.id===`${r}-tab`)),r==="stats"&&O()}))}function V(){w.initDataTab(),document.getElementById("loadSampleBtn").addEventListener("click",()=>w.loadSampleData()),document.getElementById("applyBtn").addEventListener("click",()=>w.applyTextareaData()),document.getElementById("loadFileBtn").addEventListener("click",()=>{document.getElementById("fileInput").click()}),document.getElementById("fileInput").addEventListener("change",t=>w.handleFileLoad(t)),document.getElementById("loadUrlBtn").addEventListener("click",()=>{document.getElementById("urlModalOverlay").classList.add("active"),document.getElementById("urlInput").focus()}),document.getElementById("urlConfirmBtn").addEventListener("click",()=>w.loadOnlineData()),document.getElementById("urlCancelBtn").addEventListener("click",()=>{document.getElementById("urlModalOverlay").classList.remove("active")}),document.getElementById("urlModalOverlay").addEventListener("click",t=>{t.target===t.currentTarget&&document.getElementById("urlModalOverlay").classList.remove("active")})}function W(){document.getElementById("downloadClassicalBtn").addEventListener("click",()=>F("classical")),document.getElementById("downloadModernBtn").addEventListener("click",()=>F("modern")),window.downloadTokensCSV=F}function K(){document.getElementById("infoContent").innerHTML=H}document.addEventListener("DOMContentLoaded",()=>{U(),V(),W(),K(),O()});</script>
+  <style rel="stylesheet" crossorigin>*{box-sizing:border-box}body{font-family:PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif;margin:0;padding:0;background:#f5f5f5;color:#222;line-height:1.6}.container{max-width:1100px;margin:0 auto;padding:20px}.header h1{margin:0 0 4px}.header .subtitle{margin:0 0 20px;color:#666}.tab-navigation{display:flex;gap:4px;border-bottom:2px solid #ccc;margin-bottom:20px}.tab-button{background:#eee;border:1px solid #ccc;border-bottom:none;padding:8px 16px;cursor:pointer;font-size:1rem;border-radius:4px 4px 0 0}.tab-button.active{background:#fff;font-weight:600}.tab-content{display:none}.tab-content.active{display:block}.data-mode{margin-bottom:12px}.data-mode label{margin-right:16px}.data-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.data-actions button{background:#3a6ea5;color:#fff;border:none;padding:8px 12px;border-radius:4px;cursor:pointer}.data-actions button:hover{background:#2d5584}.stats-actions{display:flex;gap:8px;margin-bottom:12px}.stats-actions button{background:#5a7d5a;color:#fff;border:none;padding:8px 12px;border-radius:4px;cursor:pointer}.data-status{padding:8px 12px;margin:8px 0;border-radius:4px;min-height:1em}.data-status.success{background:#d7eecb;color:#2c5c22}.data-status.error{background:#f7d2d2;color:#7a1717}.data-textareas{display:flex;gap:12px}.data-textareas label{flex:1;display:flex;flex-direction:column;font-weight:600}.data-textareas textarea{font-family:Consolas,Menlo,monospace;font-size:.85rem;padding:8px;border:1px solid #ccc;border-radius:4px;width:100%;margin-top:4px;resize:vertical}.data-textareas textarea.error{border-color:#c33;background:#fff6f6}.url-modal-overlay{display:none;position:fixed;inset:0;background:#0006;align-items:center;justify-content:center;z-index:100}.url-modal-overlay.active{display:flex}.url-modal{background:#fff;padding:20px;border-radius:8px;min-width:360px}.url-modal label{display:flex;flex-direction:column;font-weight:600}.url-modal input{padding:8px;margin-top:4px;border:1px solid #ccc;border-radius:4px}.url-modal-actions{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}.url-modal-actions button{padding:8px 12px;border-radius:4px;border:none;cursor:pointer}.url-modal-actions #urlConfirmBtn{background:#3a6ea5;color:#fff}.url-modal-actions #urlCancelBtn{background:#ddd}#infoContent h2{margin-top:24px}#infoContent p{margin:.6em 0}#infoContent ul{margin:.4em 0 .8em 1.4em}.stats-card{background:#fff;border-radius:16px;padding:40px;box-shadow:0 4px 20px #0000001a}.stats-section{margin-bottom:30px}.stats-section:last-child{margin-bottom:0}.stats-section h3{font-size:16px;color:#2c3e50;margin-bottom:15px;padding-bottom:8px;border-bottom:2px solid #ecf0f1}.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px}.stats-item{padding:16px;background:#f8f9fa;border-radius:8px;text-align:center}.stats-item .number{font-size:28px;font-weight:700;color:#3498db;margin-bottom:4px}.stats-item .label{font-size:13px;color:#7f8c8d}.stats-table{width:100%;border-collapse:collapse;margin-top:10px}.stats-table th,.stats-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #ecf0f1}.stats-table th{background:#f8f9fa;font-size:13px;font-weight:600;color:#2c3e50}.stats-table td{font-size:13px;color:#7f8c8d}.stats-table tr:hover{background:#f8f9fa}.stats-table .type-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:500}.stats-table .type-badge.natural{background:#e8f8f5;color:#1abc9c}.stats-table .type-badge.ellipsis{background:#f5eef8;color:#9b59b6}.stats-table .type-badge.addition{background:#fef9e7;color:#f39c12}.stats-table .type-badge.paraphrase{background:#fdf2f2;color:#e74c3c}.stats-table .type-badge.reorder{background:#e8f4fc;color:#3498db}.stats-table .type-badge.reconstruction{background:#e8f5e9;color:#4caf50}.stats-table .type-badge.loan{background:#e0f7fa;color:#00bcd4}.stats-table .type-badge.derivate{background:#efebe9;color:#795548}.token-freq-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.token-freq-item{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#f8f9fa;border-radius:20px;font-size:13px}.token-freq-item .token{color:#2c3e50;font-weight:500}.token-freq-item .freq{color:#95a5a6;font-size:11px}.token-freq-item.classical-token{background:#f5eef8}.token-freq-item.classical-token .token{color:#9b59b6}.token-freq-item.modern-token{background:#e8f8f0}.token-freq-item.modern-token .token{color:#27ae60}.download-buttons{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}.download-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;font-size:13px;font-family:inherit;font-weight:500;border:2px solid;border-radius:8px;cursor:pointer;transition:all .2s ease;text-decoration:none}.download-btn.classical-btn{color:#9b59b6;background:#f5eef8;border-color:#9b59b6}.download-btn.classical-btn:hover{background:#9b59b6;color:#fff}.download-btn.modern-btn{color:#27ae60;background:#e8f8f0;border-color:#27ae60}.download-btn.modern-btn:hover{background:#27ae60;color:#fff}.download-btn svg{width:16px;height:16px}</style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>C2MPT 分析器 Analyser</h1>
+            <p class="subtitle">Classical-to-Modern Chinese Parallel Translation — Statistics view</p>
+        </div>
+
+        <nav class="tab-navigation">
+            <button class="tab-button active" data-tab="data">數據 Data</button>
+            <button class="tab-button" data-tab="stats">統計 Stats</button>
+            <button class="tab-button" data-tab="info">說明 Info</button>
+        </nav>
+
+        <section id="data-tab" class="tab-content active">
+            <h2>載入語料 Load Corpus</h2>
+
+            <div class="data-mode">
+                <label><input type="radio" name="dataMode" value="replace" checked /> 取代 Replace</label>
+                <label><input type="radio" name="dataMode" value="append"  /> 追加 Append</label>
+            </div>
+
+            <div class="data-actions">
+                <button id="loadSampleBtn">載入範例 Load Sample</button>
+                <button id="loadFileBtn">載入檔案 Load File</button>
+                <button id="loadUrlBtn">載入網址 Load URL</button>
+                <button id="applyBtn">套用 Apply Textarea</button>
+                <input type="file" id="fileInput" accept=".txt,.json" hidden />
+            </div>
+
+            <div id="dataStatus" class="data-status"></div>
+
+            <div class="data-textareas">
+                <label>篇章 Chapters JSON
+                    <textarea id="chaptersTextarea" rows="10"></textarea>
+                </label>
+                <label>句子 Sentences JSON
+                    <textarea id="sentencesTextarea" rows="10"></textarea>
+                </label>
+            </div>
+        </section>
+
+        <section id="stats-tab" class="tab-content">
+            <h2>統計 Statistics</h2>
+            <div class="stats-actions">
+                <button id="downloadClassicalBtn">下載古漢語 CSV Classical CSV</button>
+                <button id="downloadModernBtn">下載現代漢語 CSV Modern CSV</button>
+            </div>
+            <div id="statsContainer"></div>
+        </section>
+
+        <section id="info-tab" class="tab-content">
+            <div id="infoContent"></div>
+        </section>
+
+        <div id="urlModalOverlay" class="url-modal-overlay">
+            <div class="url-modal">
+                <label>語料 URL Corpus URL
+                    <input id="urlInput" type="text" placeholder="https://..." />
+                </label>
+                <div class="url-modal-actions">
+                    <button id="urlConfirmBtn">載入 Load</button>
+                    <button id="urlCancelBtn">取消 Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
